@@ -287,11 +287,11 @@ fun GameEditPage(scr: Screen.GameEdit, d: Data, nav: Nav) {
                 Cover(Game(title = title, kind = kind, genres = genres.joinToString(","), cover = cover, added = 0), Modifier.size(78.dp, 104.dp), 12.dp) }
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Field(title, { title = it; found = null }, tr("Название", "Title"), Modifier.fillMaxWidth())
+                Field(title, { title = it; found = null; failed = false }, tr("Название", "Title"), Modifier.fillMaxWidth())
                 Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Btn(if (busy) tr("Ищу…", "Searching…") else tr("Найти в каталоге", "Look it up"), small = true, enabled = title.trim().length >= 2 && !busy) {
                         busy = true; failed = false
-                        scope.launch { val r = Catalog.search(title, Lang.ru); busy = false; if (r == null) failed = true else found = r }
+                        scope.launch { val r = runCatching { Catalog.search(title, Lang.ru) }.getOrNull(); busy = false; if (r == null) failed = true else found = r }
                     }
                     if (cover.isNotBlank()) Ghost(tr("Без обложки", "No cover"), small = true) { cover = "" }
                 }

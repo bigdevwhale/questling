@@ -6,6 +6,20 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. The release notes carry it, and the chat bot posts those lines.
 -->
 
+## [1.3.4] - 2026-12-08
+
+### Fixed
+- **Catalogue search no longer gets stuck (#6):** a request is tried up to three times, each on a fresh connection; a connection kept from an earlier search could be dead and failed every search until the app restarted. Editing the title clears the old error.
+
+### Changed
+- **«Put aside» is now «Dropped» (#9):** for games you tried and won't go back to; «On the shelf» stays for those waiting their turn.
+
+<!-- tg
+Questling 1.3.4
+Поиск в каталоге больше не застревает на ошибке до перезапуска.
+Статус «Отложена» теперь называется «Брошена» – для игр, к которым не вернётесь.
+-->
+
 ## [1.3.3] - 2026-11-29
 
 ### Fixed

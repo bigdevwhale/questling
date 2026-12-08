@@ -93,7 +93,7 @@ object Kinds {
 
     fun status(st: String) = when (st) {
         Game.PLAYING -> tr("Играю", "Playing"); Game.SHELF -> tr("На полке", "On the shelf"); Game.FINISHED -> tr("Пройдена", "Finished")
-        Game.HUNDRED -> "100%"; Game.DROPPED -> tr("Отложена", "Put aside"); else -> tr("Хочу", "Wishlist")
+        Game.HUNDRED -> "100%"; Game.DROPPED -> tr("Брошена", "Dropped"); else -> tr("Хочу", "Wishlist")
     }
     val STATUSES = listOf(Game.PLAYING, Game.SHELF, Game.FINISHED, Game.HUNDRED, Game.DROPPED, Game.WISH)
 

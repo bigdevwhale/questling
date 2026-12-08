@@ -161,7 +161,7 @@ fun introFor(top: Screen?, tab: Int): Intro? = when (top) {
         tr("Кубики, выбор первого игрока, таймер хода и протокол очков – под рукой.", "Dice, the first-player pick, a turn timer and a score sheet are at hand."),
         tr("В конце запишите, как прошло: итог, момент, настроение, снимки.", "At the end write down how it went: the result, a moment, the mood, pictures.")))
     is Screen.GameInfo -> Intro("i.game", "mimic", tr("Страница игры", "A game's page"), listOf(
-        tr("Статус: играю, на полке, пройдена, 100%, отложена.", "Status: playing, on the shelf, finished, 100%, put aside."),
+        tr("Статус: играю, на полке, пройдена, 100%, брошена.", "Status: playing, on the shelf, finished, 100%, dropped."),
         tr("Оценка от 1 до 10 и заметки – чтобы помнить, на чём остановились.", "A rating from 1 to 10 and notes – to remember where you stopped."),
         tr("Ниже – цифры, альбом и все сессии.", "Below: the numbers, the album and every session.")))
     is Screen.Tools -> Intro("i.tools", "dicey", tr("Инструменты", "Tools"), listOf(

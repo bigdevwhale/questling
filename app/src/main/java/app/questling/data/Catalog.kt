@@ -21,20 +21,33 @@ data class Draft(val kind: String, val title: String, val year: Int = 0, val mak
  * the only thing that goes online, and only when someone searches.
  */
 object Catalog {
-    private const val AGENT = "Questling/1.0 (Android app)"
+    private const val AGENT = "Questling/1.1 (https://github.com/bigdevwhale/questling)"
     private const val WD = "https://www.wikidata.org/w/api.php?format=json&"
 
     private val video = setOf("Q7889", "Q865493", "Q21125433")
     private val board = setOf("Q131436", "Q142714", "Q1191150", "Q1153190", "Q788553", "Q1515156")
     private val rpg = setOf("Q1643932", "Q2981278")
 
-    private fun get(url: String): String? = try {
-        val c = URL(url).openConnection() as HttpURLConnection
-        c.setRequestProperty("User-Agent", AGENT)
-        c.connectTimeout = 8_000
-        c.readTimeout = 10_000
-        try { if (c.responseCode in 200..299) c.inputStream.bufferedReader().readText() else null } finally { c.disconnect() }
-    } catch (_: Exception) { null }
+    /**
+     * One request, tried three times (#6): a connection kept alive from an earlier search can be dead by now, and
+     * reusing it failed every search until the app was restarted. Each request now closes its connection.
+     */
+    private fun get(url: String): String? {
+        repeat(3) { n ->
+            val r = try {
+                val c = URL(url).openConnection() as HttpURLConnection
+                c.setRequestProperty("User-Agent", AGENT)
+                c.setRequestProperty("Connection", "close")
+                c.useCaches = false
+                c.connectTimeout = 8_000
+                c.readTimeout = 10_000
+                try { if (c.responseCode in 200..299) c.inputStream.bufferedReader().readText() else null } finally { c.disconnect() }
+            } catch (_: Exception) { null }
+            if (r != null) return r
+            if (n < 2) Thread.sleep(400L * (n + 1))
+        }
+        return null
+    }
 
     private fun enc(s: String) = URLEncoder.encode(s, "UTF-8")
 
