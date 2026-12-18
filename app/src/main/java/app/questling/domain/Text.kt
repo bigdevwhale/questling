@@ -49,6 +49,13 @@ fun dur(sec: Int): String {
         else -> tr("$s с", "$s s")
     }
 }
+/** To the second, for puzzles (#11): «4:37», «1:02:05». */
+fun secClock(sec: Int): String { val h = sec / 3600; val m = sec % 3600 / 60; val s = sec % 60
+    return if (h > 0) "$h:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}" else "$m:${s.toString().padStart(2, '0')}" }
+
+/** A session's length: to the second when it was timed so (#11), else as usual. */
+fun playLen(p: app.questling.data.Play): String = if (p.secs > 0) secClock(p.secs) else dur(p.minutes * 60)
+
 private val ruLoc = Locale.forLanguageTag("ru")
 val loc: Locale get() = if (Lang.ru) ruLoc else Locale.UK
 val zone: ZoneId get() = ZoneId.systemDefault()

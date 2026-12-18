@@ -42,6 +42,8 @@ data class Game(
     @ColumnInfo(defaultValue = "0") val earlier: Int = 0,
 ) {
     val genreList get() = genres.split(',').map { it.trim() }.filter { it.isNotEmpty() }
+    /** A puzzle is timed to the second (#11). */
+    val puzzle get() = "puzzle" in genreList
     companion object {
         const val VIDEO = "video"; const val BOARD = "board"; const val RPG = "rpg"; const val CARD = "card"; const val MOBILE = "mobile"; const val OTHER = "other"
         const val SHELF = "shelf"; const val PLAYING = "playing"; const val FINISHED = "finished"; const val HUNDRED = "hundred"; const val DROPPED = "dropped"; const val WISH = "wish"
@@ -73,7 +75,10 @@ data class Play(
     val auto: Boolean = false,
     val moment: String = "",
     val tools: Int = 0,                 // dice rolls, first-player picks and so on during it
+    /** The exact length in seconds, kept for puzzles (#11); 0 – only [minutes] known. [minutes] stays rounded for the stats. */
+    @ColumnInfo(defaultValue = "0") val secs: Int = 0,
 ) {
+    val length get() = if (secs > 0) secs else minutes * 60
     val shotList get() = shots.lines().map { it.trim() }.filter { it.isNotEmpty() }
     val friendIds get() = friends.split(',').mapNotNull { it.trim().toLongOrNull() }
     val hasScore get() = score != Int.MIN_VALUE
@@ -168,7 +173,7 @@ interface Dao0 {
     @Query("DELETE FROM Pet") suspend fun wipePets()
 }
 
-@Database(entities = [Game::class, Play::class, Seat::class, Friend::class, Pet::class], version = 2)
+@Database(entities = [Game::class, Play::class, Seat::class, Friend::class, Pet::class], version = 3)
 abstract class Db : RoomDatabase() {
     abstract fun dao(): Dao0
 
@@ -177,6 +182,10 @@ abstract class Db : RoomDatabase() {
         private val TO_2 = object : Migration(1, 2) {
             override fun migrate(db: SupportSQLiteDatabase) = db.execSQL("ALTER TABLE Game ADD COLUMN earlier INTEGER NOT NULL DEFAULT 0")
         }
-        fun create(ctx: Context): Db = Room.databaseBuilder(ctx, Db::class.java, "questling.db").addMigrations(TO_2).build()
+        /** 3: a session's exact seconds, for puzzles (#11). */
+        val TO_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) = db.execSQL("ALTER TABLE Play ADD COLUMN secs INTEGER NOT NULL DEFAULT 0")
+        }
+        fun create(ctx: Context): Db = Room.databaseBuilder(ctx, Db::class.java, "questling.db").addMigrations(TO_2, TO_3).build()
     }
 }

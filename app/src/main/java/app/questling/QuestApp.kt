@@ -244,12 +244,12 @@ class AppContainer(context: Context) {
      * it used to be cleared first, the live page then closed and took the save with it while the lock was busy
      * (the day's housekeeping on a late start) – and the session was gone.
      */
-    suspend fun finishLive(result: Int, score: Int, mood: Int, note: String, shots: List<String>, moment: String, minutes: Int, seats: List<Seat>): Long =
+    suspend fun finishLive(result: Int, score: Int, mood: Int, note: String, shots: List<String>, moment: String, minutes: Int, seats: List<Seat>, secs: Int = 0): Long =
         withContext(NonCancellable) { lock.withLock {
         val l = settings.now().live
         if (!l.on) return@withLock 0L
         val day = if (clock() != today()) clock() else dayOf(l.start)
-        val id = insertPlay(Play(gameId = l.gameId, day = day, start = l.start, minutes = minutes.coerceAtLeast(1), platform = l.platform, result = result, score = score,
+        val id = insertPlay(Play(gameId = l.gameId, day = day, start = l.start, minutes = (if (secs > 0) (secs + 30) / 60 else minutes).coerceAtLeast(1), secs = secs, platform = l.platform, result = result, score = score,
             friends = l.friends.joinToString(","), mood = mood, note = note.trim(), shots = shots.joinToString("\n"), breaks = l.breaks, moment = moment, tools = l.tools,
             place = seats.firstOrNull { it.friendId == 0L }?.place ?: 0), seats)
         settings.update { it.copy(live = Live()) }

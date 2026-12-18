@@ -252,6 +252,6 @@ private fun DaySheet(day: Long, d: Data, nav: Nav, close: () -> Unit) = Sheet(cl
     l.forEach { p ->
         val g = d.gameById[p.gameId]
         Row2(g?.title ?: "–", listOfNotNull(hm(minOfDay(p.start)), p.platform.takeIf { it.isNotBlank() }, p.note.lineSequence().firstOrNull()?.takeIf { it.isNotBlank() }).joinToString(" · "),
-            dur(p.minutes * 60), lead = { Cover(g, Modifier.size(34.dp, 44.dp), 6.dp) }) { close(); nav.push(Screen.PlayInfo(p.id)) }
+            app.questling.domain.playLen(p), lead = { Cover(g, Modifier.size(34.dp, 44.dp), 6.dp) }) { close(); nav.push(Screen.PlayInfo(p.id)) }
     }
 }

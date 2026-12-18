@@ -106,7 +106,7 @@ fun PlayRow(p: Play, d: Data, nav: Nav, showGame: Boolean = true, showDay: Boole
             if (p.friendIds.isNotEmpty()) Row(Modifier.padding(start = 6.dp, end = 8.dp), horizontalArrangement = Arrangement.spacedBy((-6).dp)) { p.friendIds.take(3).mapNotNull { d.friendById[it] }.forEach { Avatar(it, 22.dp) } }
             // the length, and under it how it ended
             Column(horizontalAlignment = Alignment.End) {
-                Text(dur(p.minutes * 60), style = T.numS, maxLines = 1)
+                Text(app.questling.domain.playLen(p), style = T.numS, maxLines = 1)
                 if (p.result != Play.NONE) Text(Kinds.result(p.result).lowercase(), style = T.tiny.copy(color = resultColor(p.result) ?: C.mute), maxLines = 1)
             }
         }

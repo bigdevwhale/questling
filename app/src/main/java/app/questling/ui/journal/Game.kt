@@ -137,6 +137,10 @@ fun GamePage(id: Long, d: Data, nav: Nav) {
                         Text(if (total > 0) dur(total * 60) else tr("Ещё не играли", "Not played yet"), style = if (total > 0) T.big else T.h2)
                         if (g.earlier > 0) Text(tr("из них ${dur(g.earlier * 60)} – до Questling", "${dur(g.earlier * 60)} of it before Questling"), style = T.small)
                         if (plays.isNotEmpty()) Text("${count(plays.size, "сессия", "сессии", "сессий", "session", "sessions")} · ${tr("последняя", "the last one")} ${relDay(plays.first().day, d.today)}", style = T.small)
+                        // a puzzle: the fastest and the last time, to the second (#11)
+                        val timed = plays.filter { it.secs > 0 }
+                        if (g.puzzle && timed.isNotEmpty()) Text(tr("быстрее всего ${app.questling.domain.secClock(timed.minOf { it.secs })} · в последний раз ${app.questling.domain.secClock(timed.first().secs)}",
+                            "fastest ${app.questling.domain.secClock(timed.minOf { it.secs })} · last time ${app.questling.domain.secClock(timed.first().secs)}"), style = T.small.copy(color = C.acc))
                     }
                     if (g.finished > 0) Column(horizontalAlignment = Alignment.End) {
                         Icon(if (g.status == Game.HUNDRED) Icons.STAR else Icons.FLAG, C.gold, 22.dp)

@@ -86,7 +86,8 @@ fun PlayEditPage(scr: Screen.PlayEdit, d: Data, nav: Nav) {
     var gameId by remember { mutableLongStateOf(old?.gameId ?: scr.gameId) }
     var day by remember { mutableLongStateOf(old?.day ?: d.today) }
     var startMin by remember { mutableIntStateOf(old?.let { minOfDay(it.start) } ?: (minOfDay(System.currentTimeMillis()) - 60).coerceAtLeast(0)) }
-    var minutes by remember { mutableStateOf((old?.minutes ?: 60).toString()) }
+    var minutes by remember { mutableStateOf(old?.let { (if (it.secs > 0) it.secs / 60 else it.minutes).toString() } ?: if (d.gameById[scr.gameId]?.puzzle == true) "" else "60") }
+    var seconds by remember { mutableStateOf(old?.takeIf { it.secs > 0 }?.let { (it.secs % 60).toString() } ?: "") }
     var platform by remember { mutableStateOf(old?.platform ?: "") }
     var friends by remember { mutableStateOf(old?.friendIds ?: emptyList()) }
     val dr = remember { PlayDraft(old, d.seatsByPlay[scr.id].orEmpty()) }
@@ -113,8 +114,19 @@ fun PlayEditPage(scr: Screen.PlayEdit, d: Data, nav: Nav) {
         Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(tr("Начало", "Start"), style = T.body); TimeChip(startMin) { startMin = it }
         }
-        Label(tr("Сколько играли, минут", "How long, minutes"))
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
+        // a puzzle is timed to the second (#11)
+        val puzzle = g?.puzzle == true
+        if (puzzle) {
+            Label(tr("Сколько играли", "How long"))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Field(minutes, { v -> minutes = v.filter { it.isDigit() }.take(4) }, "0", Modifier.width(84.dp), number = true, center = true)
+                Text(tr("  мин  ", "  min  "), style = T.small)
+                Field(seconds, { v -> seconds = v.filter { it.isDigit() }.take(2) }, "0", Modifier.width(64.dp), number = true, center = true)
+                Text(tr("  с", "  s"), style = T.small)
+            }
+            Text(tr("Головоломки считаются с точностью до секунды – так видно, как быстро вы их проходите.", "Puzzles are timed to the second – to see how fast you solve them."), style = T.tiny, modifier = Modifier.padding(top = 4.dp))
+        } else Label(tr("Сколько играли, минут", "How long, minutes"))
+        if (!puzzle) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
             Field(minutes, { v -> minutes = v.filter { it.isDigit() }.take(4) }, "60", Modifier.width(84.dp), number = true, center = true)
             listOf(15, 30, 60, 90, 120, 180).forEach { m -> Chip(if (m < 60) "$m" else dur(m * 60), minutes == m.toString()) { minutes = m.toString() } }
         }
@@ -125,13 +137,14 @@ fun PlayEditPage(scr: Screen.PlayEdit, d: Data, nav: Nav) {
         Label(tr("С кем", "With whom"))
         FriendPicker(d.friends, friends, onAdd = { newFriend = true }) { friends = it }
         PlayFields(dr, g, friends, d)
-        Btn(tr("Сохранить", "Save"), Modifier.fillMaxWidth().padding(top = 20.dp), enabled = g != null && (minutes.toIntOrNull() ?: 0) > 0 && !saving) {
+        fun exact() = if (g?.puzzle == true) (minutes.toIntOrNull() ?: 0) * 60 + (seconds.toIntOrNull() ?: 0).coerceAtMost(59) else 0
+        Btn(tr("Сохранить", "Save"), Modifier.fillMaxWidth().padding(top = 20.dp), enabled = g != null && ((minutes.toIntOrNull() ?: 0) > 0 || g.puzzle && (seconds.toIntOrNull() ?: 0) > 0) && !saving) {
             saving = true
             scope.launch {
                 val start = LocalDate.ofEpochDay(day).atStartOfDay(zone).toInstant().toEpochMilli() + startMin * 60_000L
                 val shots = dr.allShots(ctx)
                 val seats = dr.seats(friends)
-                val p = (old ?: Play(gameId = gameId, day = day, start = start, minutes = 1)).copy(gameId = gameId, day = day, start = start, minutes = minutes.toInt(), platform = platform,
+                val p = (old ?: Play(gameId = gameId, day = day, start = start, minutes = 1)).copy(gameId = gameId, day = day, start = start, minutes = run { val sec = exact(); if (sec > 0) ((sec + 30) / 60).coerceAtLeast(1) else minutes.toInt() }, secs = exact(), platform = platform,
                     result = dr.result, score = dr.myScore, friends = friends.joinToString(","), mood = dr.mood, note = dr.note.trim(), shots = shots.joinToString("\n"), moment = dr.moment,
                     place = seats.firstOrNull { it.friendId == 0L }?.place ?: 0)
                 if (old == null) { val id = c.addPlay(p, seats); nav.replace(Screen.PlayInfo(id)) }
@@ -175,7 +188,7 @@ fun PlayPage(id: Long, d: Data, nav: Nav) {
             Column(Modifier.weight(1f)) {
                 Text(g?.title ?: "–", style = T.h2, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Text("${weekday(p.day).cap()}, ${fmtDayYear(p.day)} · ${hm(minOfDay(p.start))}", style = T.small)
-                Text(dur(p.minutes * 60), style = T.num, modifier = Modifier.padding(top = 4.dp))
+                Text(app.questling.domain.playLen(p), style = T.num, modifier = Modifier.padding(top = 4.dp))
             }
         }
         FlowRow(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

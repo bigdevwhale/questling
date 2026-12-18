@@ -191,6 +191,10 @@ private fun FinishSheet(d: Data, nav: Nav, now: Long, onClose: () -> Unit) {
     val end = remember { if (l.pausedSince > 0) l.pausedSince else now }
     val dr = remember { PlayDraft(scores = l.scores) }
     var minutes by remember { mutableStateOf(((l.played(end) + 30_000) / 60_000).coerceAtLeast(1).toString()) }
+    // a puzzle keeps its time to the second (#11): the timer's minutes and seconds, both can be fixed
+    val puzzle = g?.puzzle == true
+    var pm by remember { mutableStateOf((l.played(end) / 60_000).toString()) }
+    var ps by remember { mutableStateOf((l.played(end) / 1000 % 60).toString()) }
     var found by remember { mutableStateOf(emptyList<Uri>()) }
     var canRead by remember { mutableStateOf(Media.canRead(ctx)) }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { canRead = it }
@@ -198,7 +202,13 @@ private fun FinishSheet(d: Data, nav: Nav, now: Long, onClose: () -> Unit) {
     var saving by remember { mutableStateOf(false) }
     Sheet(onClose) {
         Text(tr("Сессия окончена", "Session over"), style = T.h2)
-        Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (puzzle) Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(tr("Сыграно", "Played"), style = T.body, modifier = Modifier.weight(1f))
+            Field(pm, { v -> pm = v.filter { it.isDigit() }.take(4) }, "0", Modifier.width(64.dp), number = true, center = true)
+            Text(tr("мин", "min"), style = T.small, modifier = Modifier.padding(horizontal = 6.dp))
+            Field(ps, { v -> ps = v.filter { it.isDigit() }.take(2) }, "0", Modifier.width(56.dp), number = true, center = true)
+            Text(tr("с", "s"), style = T.small, modifier = Modifier.padding(start = 6.dp))
+        } else Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(tr("Сыграно, минут", "Played, minutes"), style = T.body, modifier = Modifier.weight(1f))
             Field(minutes, { v -> minutes = v.filter { it.isDigit() }.take(4) }, "0", Modifier.width(96.dp), number = true, center = true)
         }
@@ -210,7 +220,8 @@ private fun FinishSheet(d: Data, nav: Nav, now: Long, onClose: () -> Unit) {
             scope.launch {
                 Notes.stopLive(ctx)
                 val shots = dr.allShots(ctx)
-                val id = c.finishLive(dr.result, dr.myScore, dr.mood, dr.note, shots, dr.moment, minutes.toIntOrNull() ?: 1, dr.seats(l.friends))
+                val id = c.finishLive(dr.result, dr.myScore, dr.mood, dr.note, shots, dr.moment, minutes.toIntOrNull() ?: 1, dr.seats(l.friends),
+                    secs = if (puzzle) ((pm.toIntOrNull() ?: 0) * 60 + (ps.toIntOrNull() ?: 0).coerceAtMost(59)).coerceAtLeast(1) else 0)
                 onClose(); nav.stack.remove(Screen.Live); if (id > 0) nav.push(Screen.PlayInfo(id))
             }
         }

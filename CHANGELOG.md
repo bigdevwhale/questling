@@ -6,6 +6,16 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. The release notes carry it, and the chat bot posts those lines.
 -->
 
+## [1.4.0] - 2026-12-18
+
+### Added
+- **Puzzles timed to the second (#11):** a game tagged «Puzzle» takes minutes and seconds, both when written down by hand and at the end of a live session, where the timer's exact time is filled in. The game page shows the fastest and the last time; the journal shows such sessions as «4:37». Stats, quests and pets still count minutes; the seconds live next to them and go into the backup.
+
+<!-- tg
+Головоломки теперь считаются с точностью до секунды – и вручную, и с таймером.
+На странице игры видно самое быстрое прохождение и последнее.
+-->
+
 ## [1.3.4] - 2026-12-08
 
 ### Fixed

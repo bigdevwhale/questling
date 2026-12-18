@@ -22,6 +22,17 @@ class EngineTest {
     private fun play(id: Long, game: Long, day: Long, minutes: Int, hour: Int = 19, result: Int = 0) =
         Play(id = id, gameId = game, day = day, start = day * 86_400_000L + hour * 3_600_000L, minutes = minutes, result = result)
 
+    /** Puzzles keep their seconds (#11); other sessions show as before. */
+    @Test fun puzzleSeconds() {
+        app.questling.domain.Lang.ru = true
+        assertEquals(true, Game(title = "Picross", genres = "puzzle,indie", added = 0).puzzle)
+        assertEquals(false, Game(title = "Doom", genres = "shooter", added = 0).puzzle)
+        val p = Play(gameId = 1, day = 0, start = 0, minutes = 5, secs = 277)
+        assertEquals("4:37", app.questling.domain.playLen(p)); assertEquals(277, p.length)
+        assertEquals("1:02:05", app.questling.domain.secClock(3725))
+        assertEquals("1 ч", app.questling.domain.playLen(Play(gameId = 1, day = 0, start = 0, minutes = 60)))
+    }
+
     @Test fun longDaysFeedLess() {
         assertEquals(60, Engine.food(60, 0))
         assertEquals(180 + 30, Engine.food(240, 0))          // the fourth hour counts by half

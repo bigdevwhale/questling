@@ -1,1 +1,2 @@
-Lingvale, the village of our apps, installed from Google Play now sees Questling: its house no longer stands with «signed differently», and the residents move in.
+• Puzzles are timed to the second – both written down by hand and with the timer.
+• A puzzle's page shows your fastest and your last time.

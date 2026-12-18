@@ -98,7 +98,7 @@ object Backup {
                 "added" to it.added, "finished" to it.finished, "rating" to it.rating, "note" to it.note, "pkg" to it.pkg, "year" to it.year, "maker" to it.maker, "best" to it.best, "earlier" to it.earlier) }))
             put("plays", arr(d.playList().map { o("id" to it.id, "gameId" to it.gameId, "day" to it.day, "start" to it.start, "minutes" to it.minutes, "platform" to it.platform, "result" to it.result,
                 "score" to it.score, "place" to it.place, "friends" to it.friends, "mood" to it.mood, "note" to it.note, "shots" to it.shots, "breaks" to it.breaks, "auto" to it.auto,
-                "moment" to it.moment, "tools" to it.tools) }))
+                "moment" to it.moment, "tools" to it.tools, "secs" to it.secs) }))
             put("seats", arr(d.seatList().map { o("playId" to it.playId, "friendId" to it.friendId, "score" to it.score, "place" to it.place, "won" to it.won) }))
             put("friends", arr(d.friendList().map { o("id" to it.id, "name" to it.name, "color" to it.color, "created" to it.created, "archived" to it.archived, "note" to it.note) }))
             put("pets", arr(d.petList().map { o("id" to it.id, "species" to it.species, "name" to it.name, "xp" to it.xp, "growth" to it.growth, "found" to it.found, "hatched" to it.hatched,
@@ -117,7 +117,7 @@ object Backup {
                 it.optString("status", Game.PLAYING), it.optLong("added"), it.optLong("finished"), it.optInt("rating"), it.optString("note"), it.optString("pkg"), it.optInt("year"), it.optString("maker"), it.optInt("best"), it.optInt("earlier"))) }
             j.objs("plays").forEach { d.insert(Play(it.getLong("id"), it.getLong("gameId"), it.getLong("day"), it.optLong("start"), it.getInt("minutes"), it.optString("platform"), it.optInt("result"),
                 it.optInt("score", Int.MIN_VALUE), it.optInt("place"), it.optString("friends"), it.optInt("mood"), it.optString("note"), it.optString("shots"), it.optInt("breaks"), it.optBoolean("auto"),
-                it.optString("moment"), it.optInt("tools"))) }
+                it.optString("moment"), it.optInt("tools"), it.optInt("secs"))) }
             d.insertSeats(j.objs("seats").map { Seat(0, it.getLong("playId"), it.getLong("friendId"), it.optInt("score", Int.MIN_VALUE), it.optInt("place"), it.optBoolean("won")) })
             j.objs("friends").forEach { d.insert(Friend(it.getLong("id"), it.getString("name"), it.optInt("color"), it.optLong("created"), it.optBoolean("archived"), it.optString("note"))) }
             j.objs("pets").forEach { d.insert(Pet(it.getLong("id"), it.getString("species"), it.getString("name"), it.optInt("xp"), it.optInt("growth"), it.optLong("found"), it.optLong("hatched"),
