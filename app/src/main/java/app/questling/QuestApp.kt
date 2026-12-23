@@ -381,8 +381,9 @@ class QuestApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        Lang.ru = resources.configuration.locales[0].language == "ru"
+        Lang.load(this)
         container = AppContainer(this)
+        app.questling.widget.TavernWidget.watch(container)
     }
 }
 

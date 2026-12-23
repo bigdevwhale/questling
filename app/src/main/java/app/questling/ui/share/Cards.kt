@@ -179,17 +179,7 @@ class Painter(private val ctx: Context, private val d: Data, private val look: L
     /** The tavern in [r]: the room, the window, the things and the creatures. */
     private fun Canvas.tavern(r: RectF) {
         save(); clipPath(Path().apply { addRoundRect(r, 40f, 40f, Path.Direction.CW) })
-        app.questling.ui.art.drawSky(this, r, app.questling.ui.art.Sky.of(d.s), .3f)
-        val bg = Art.get(ctx, "tavern_bg")?.asAndroidBitmap()
-        if (bg != null) drawBitmap(bg, Rect(0, 0, bg.width, bg.height), r, Paint(Paint.FILTER_BITMAP_FLAG))
-        else { drawRect(r.left, r.top, r.right, r.top + r.height() * .68f, p(0xFF6A4630.toInt())); drawRect(r.left, r.top + r.height() * .68f, r.right, r.bottom, p(0xFF4A2E1E.toInt())) }
-        val items = d.s.items - d.s.hidden
-        for (it in Shop.all.filter { it.id in items }.sortedBy { if (it.wall) 0f else it.y }) {
-            val img = Art.item(ctx, it.id)?.asAndroidBitmap() ?: continue
-            val w = r.width() * it.w; val h = w * img.height / img.width
-            val x = r.left + r.width() * it.x - w / 2; val y = r.top + if (it.wall) r.height() * it.y - h / 2 else r.height() * it.y - h
-            drawBitmap(img, Rect(0, 0, img.width, img.height), RectF(x, y, x + w, y + h), Paint(Paint.FILTER_BITMAP_FLAG))
-        }
+        app.questling.ui.art.drawRoom(ctx, this, r, d.s, app.questling.ui.art.Sky.of(d.s), .3f)
         val h = r.height(); val w = r.width()
         d.team.filter { it.slot in 1..2 }.forEach { pt -> val s = h * .27f; pet(pt, Pose.IDLE, r.left + w * (if (pt.slot == 1) .18f else .62f) + s / 2, r.top + h * .97f, s) }
         d.leader?.let { pet(it, Pose.CHEER, r.centerX(), r.top + h * .99f, h * .38f) }

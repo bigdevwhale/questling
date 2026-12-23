@@ -73,14 +73,14 @@ fun frameOf(stage: Stage, pose: Pose): Int = when {
 private val still = BuildConfig.SHOTS
 
 /** Hue turned for the rare shiny pets. */
-private fun shinyFilter(): ColorFilter {
+private fun shinyFilter(): ColorFilter = ColorFilter.colorMatrix(ColorMatrix(shinyMatrix()))
+fun shinyMatrix(): FloatArray {
     val a = PI.toFloat() * .55f; val c = cos(a); val s = sin(a)
-    val m = floatArrayOf(
+    return floatArrayOf(
         .213f + c * .787f - s * .213f, .715f - c * .715f - s * .715f, .072f - c * .072f + s * .928f, 0f, 0f,
         .213f - c * .213f + s * .143f, .715f + c * .285f + s * .140f, .072f - c * .072f - s * .283f, 0f, 0f,
         .213f - c * .213f - s * .787f, .715f - c * .715f + s * .715f, .072f + c * .928f + s * .072f, 0f, 0f,
         0f, 0f, 0f, 1f, 0f)
-    return ColorFilter.colorMatrix(ColorMatrix(m))
 }
 
 /** A pet drawn in a square of [size]. It breathes when idle, does its thing when working, hops when cheering, dozes asleep. */

@@ -6,6 +6,20 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. The release notes carry it, and the chat bot posts those lines.
 -->
 
+## [1.5.0] - 2026-12-23
+
+### Added
+- **The tavern on the home screen (#12):** a widget with your main creature in the room as you furnished it, the real sky in the window, and a note with the game played last – its cover, when, how long and the hours in all. A tap on the note starts a session with that game; while a session runs, its clock ticks there and a tap opens it. Resizes from 2×2 up.
+
+### Fixed
+- On Android 12 and older, break reminders follow the language chosen in the app.
+
+<!-- tg
+Появился виджет «Трактир»: главный питомец в вашей комнате и последняя игра с обложкой и временем.
+Нажмите на записку – откроется начало сессии с этой игрой, а во время сессии на виджете тикает таймер.
+Напоминания о перерыве теперь приходят на языке, выбранном в приложении.
+-->
+
 ## [1.4.0] - 2026-12-18
 
 ### Added

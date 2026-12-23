@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Questling</string>
+    <string name="widget_name">Трактир</string>
+    <string name="widget_description">Главный питомец и последняя игра. Нажмите на записку, чтобы начать сессию.</string>
 </resources>

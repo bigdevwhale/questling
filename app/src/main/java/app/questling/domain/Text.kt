@@ -10,7 +10,15 @@ import kotlin.math.roundToInt
 import kotlin.math.roundToLong
 
 /** The language the app speaks right now (set from the activity's locale). */
-object Lang { @Volatile var ru = true }
+object Lang {
+    @Volatile var ru = true
+    private fun prefs(ctx: android.content.Context) = ctx.getSharedPreferences("lang", android.content.Context.MODE_PRIVATE)
+    /** Before Android 13 only the activity knows the language chosen in the app; it is kept for the widget and the notifications. */
+    fun keep(ctx: android.content.Context) { val p = prefs(ctx); if (!p.contains("ru") || p.getBoolean("ru", ru) != ru) p.edit().putBoolean("ru", ru).apply() }
+    /** The language with no activity around. */
+    fun load(ctx: android.content.Context) { val own = ctx.resources.configuration.locales[0].language == "ru"
+        ru = if (android.os.Build.VERSION.SDK_INT >= 33) own else prefs(ctx).getBoolean("ru", own) }
+}
 
 
 fun tr(ru: String, en: String) = if (Lang.ru) ru else en

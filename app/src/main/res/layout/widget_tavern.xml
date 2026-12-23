@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The tavern on the home screen (#12): the room is a picture painted at the widget's size, the note on its right is real text. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/room" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:contentDescription="@string/app_name" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:padding="10dp" android:baselineAligned="false">
+        <TextView android:importantForAccessibility="no" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="42" />
+        <LinearLayout android:id="@+id/note" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="58" android:background="@drawable/widget_note"
+            android:gravity="center_vertical" android:orientation="horizontal" android:padding="10dp">
+            <ImageView android:id="@+id/cover" android:layout_width="54dp" android:layout_height="72dp" android:layout_marginEnd="10dp" android:importantForAccessibility="no" android:scaleType="fitCenter" android:visibility="gone" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:id="@+id/label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="@color/note_accent" android:textSize="10sp" android:textStyle="bold" android:letterSpacing="0.06" />
+                <TextView android:id="@+id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="@color/note_ink" android:textSize="15sp" android:textStyle="bold" />
+                <TextView android:id="@+id/line" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="@color/note_ink" android:textSize="12sp" android:layout_marginTop="2dp" />
+                <Chronometer android:id="@+id/clock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/note_accent" android:textSize="18sp" android:textStyle="bold" android:visibility="gone" />
+                <TextView android:id="@+id/total" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="@color/note_sub" android:textSize="12sp" />
+                <TextView android:id="@+id/play" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="@color/note_button_ink" android:textSize="12sp" android:textStyle="bold" android:layout_marginTop="6dp" android:background="@drawable/widget_button" android:paddingHorizontal="14dp" android:paddingVertical="5dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

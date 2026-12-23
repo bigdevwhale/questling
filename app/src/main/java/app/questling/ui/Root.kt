@@ -85,7 +85,12 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 /** Where a demo/screenshot launch opens (set from the intent in demo builds only). */
-object Start { var tab = 0; var open: String? = null }
+object Start {
+    var tab = 0; var open: String? = null
+    /** Asked for by the widget, or by a notification while the app was open: a game's id to start a session with (0 = choose one), [LIVE] for the session running. */
+    var play by mutableStateOf<Long?>(null)
+    const val LIVE = -1L
+}
 
 /** A page over the tabs. */
 sealed class Screen {
@@ -193,6 +198,17 @@ fun Root(s: Settings) {
         }
     }
 
+    // from the widget: over whatever is open, so nothing half-written is lost
+    LaunchedEffect(Start.play, games) {
+        val id = Start.play ?: return@LaunchedEffect
+        if (s.live.on || id == Start.LIVE) { if (s.live.on && nav.stack.lastOrNull() != Screen.Live) nav.push(Screen.Live) }
+        else {
+            if (id > 0 && games.isEmpty()) return@LaunchedEffect   // not read yet
+            nav.startGame = id.takeIf { i -> games.any { it.id == i } } ?: 0L; nav.start = true
+        }
+        Start.play = null
+    }
+
     Box(Modifier.fillMaxSize().background(C.bg)) {
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.weight(1f).statusBarsPadding()) {
@@ -224,7 +240,7 @@ fun Root(s: Settings) {
                 is Screen.Wrapped -> WrappedPage(scr.year, data, nav)
             }
         }
-        if (nav.start) StartSheet(data, nav) { nav.start = false }
+        if (nav.start) androidx.compose.runtime.key(nav.startGame) { StartSheet(data, nav) { nav.start = false } }
         if (nav.stack.isEmpty() && !nav.start && !BuildConfig.SHOTS) Inbox(data, nav)
         // a first-visit introduction to whatever is on top (after any news)
         if (!BuildConfig.SHOTS && s.inbox.isEmpty() && nav.share == null && !nav.start) introFor(nav.stack.lastOrNull(), nav.tab)?.takeIf { it.id !in s.seen }?.let { IntroSheet(it) }

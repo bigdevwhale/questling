@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="note_paper">#F6E8CE</color>
+    <color name="note_edge">#A8763E</color>
+    <color name="note_ink">#3A2414</color>
+    <color name="note_sub">#7A5A3C</color>
+    <color name="note_accent">#A8391F</color>
+    <color name="note_button_ink">#FFF6E4</color>
+</resources>

@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Questling</string>
+    <string name="widget_name">The tavern</string>
+    <string name="widget_description">Your main creature and the game you played last. Tap the note to start a session.</string>
 </resources>

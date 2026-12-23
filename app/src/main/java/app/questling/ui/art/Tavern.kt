@@ -24,6 +24,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.platform.LocalContext
@@ -101,5 +102,26 @@ fun TavernScene(team: List<Pet>, items: Set<String>, pose: Pose, modifier: Modif
         }
         team.firstOrNull { it.slot == 0 }?.let { lead -> key(lead.id) { val s = hDp * .38f
             Box(Modifier.offset(x = (wDp - s) / 2, y = hDp * .99f - s).then(if (onPet != null) Modifier.clickable(tap, null) { onPet(lead) } else Modifier)) { PetView(lead, s, pose) } } }
+    }
+}
+
+/** What the creatures are up to: playing along, glad of today's play, asleep after five days without any. */
+fun poseNow(s: app.questling.data.Settings, plays: List<app.questling.data.Play>, today: Long): Pose = when {
+    s.live.on -> Pose.WORK
+    today - (plays.maxOfOrNull { it.day } ?: today) >= 5 -> Pose.SLEEP
+    plays.any { it.day == today && it.minutes > 0 } -> Pose.CHEER
+    else -> Pose.IDLE
+}
+
+/** The room without its creatures on a plain canvas (cards, the widget): the sky in the window, the walls, the things put out. */
+fun drawRoom(ctx: android.content.Context, c: android.graphics.Canvas, r: android.graphics.RectF, s: app.questling.data.Settings, sky: Sky, t: Float) {
+    val p = android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG)
+    drawSky(c, r, sky, t)
+    Art.get(ctx, "tavern_bg")?.asAndroidBitmap()?.let { c.drawBitmap(it, null, r, p) }
+    for (it in Shop.all.filter { it.id in s.items && it.id !in s.hidden }.sortedBy { if (it.wall) 0f else it.y }) {
+        val img = Art.item(ctx, it.id)?.asAndroidBitmap() ?: continue
+        val w = r.width() * it.w; val h = w * img.height / img.width
+        val x = r.left + r.width() * it.x - w / 2; val y = r.top + if (it.wall) r.height() * it.y - h / 2 else r.height() * it.y - h
+        c.drawBitmap(img, null, android.graphics.RectF(x, y, x + w, y + h), p)
     }
 }

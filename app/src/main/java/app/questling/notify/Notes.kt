@@ -64,7 +64,7 @@ object Notes {
 /** The session has been going long enough: the pet yawns. */
 class BreakTime : BroadcastReceiver() {
     override fun onReceive(ctx: Context, i: Intent) {
-        Lang.ru = ctx.resources.configuration.locales[0].language == "ru"
+        Lang.load(ctx)
         Notes.nudge(ctx, Notes.BREAK, tr("Питомец зевает", "Your pet is yawning"),
             tr("Вы играете уже давно. Разомнитесь, выпейте воды – игра подождёт.", "You have been playing for a while. Stretch, have some water – the game will wait."), "live")
     }

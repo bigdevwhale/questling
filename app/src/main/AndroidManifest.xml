@@ -46,6 +46,14 @@
         <!-- A session has been running long: the pet yawns. -->
         <receiver android:name=".notify.BreakTime" android:exported="false" />
 
+        <!-- The tavern on the home screen: the leader and the game played last. -->
+        <receiver android:name=".widget.TavernWidget" android:exported="false" android:label="@string/widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_tavern" />
+        </receiver>
+
         <!-- Shared cards and backups go through this. -->
         <provider
             android:name="androidx.core.content.FileProvider"

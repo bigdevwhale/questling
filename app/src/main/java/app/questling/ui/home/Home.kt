@@ -49,7 +49,6 @@ import app.questling.domain.weekday
 import app.questling.ui.Data
 import app.questling.ui.Nav
 import app.questling.ui.Screen
-import app.questling.ui.art.Pose
 import app.questling.ui.art.Prop
 import app.questling.ui.art.Sky
 import app.questling.ui.art.TavernScene
@@ -76,7 +75,6 @@ fun HomeScreen(d: Data, nav: Nav) {
     var quests by remember { mutableStateOf(false) }
     var dayOpen by remember { mutableStateOf<Long?>(null) }
     val todayMin = d.plays.filter { it.day == d.today }.sumOf { it.minutes }
-    val lastDay = d.plays.maxOfOrNull { it.day } ?: d.today
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp)) {
         Row(Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
@@ -91,13 +89,7 @@ fun HomeScreen(d: Data, nav: Nav) {
             Box(Modifier.size(40.dp).clip(CircleShape).clickable { nav.push(Screen.Settings) }, contentAlignment = Alignment.Center) { Icon(Icons.GEAR, C.ink, 22.dp) }
         }
         Box(Modifier.fillMaxWidth().card(22.dp)) {
-            val pose = when {
-                s.live.on -> Pose.WORK
-                d.today - lastDay >= 5 -> Pose.SLEEP
-                todayMin > 0 -> Pose.CHEER
-                else -> Pose.IDLE
-            }
-            TavernScene(d.team, s.items - s.hidden, pose, sky = Sky.of(s)) { nav.push(Screen.PetInfo(it.id)) }
+            TavernScene(d.team, s.items - s.hidden, app.questling.ui.art.poseNow(s, d.plays, d.today), sky = Sky.of(s)) { nav.push(Screen.PetInfo(it.id)) }
         }
 
         // the session: the main thing to do here

@@ -1,2 +1,3 @@
-• Puzzles are timed to the second – both written down by hand and with the timer.
-• A puzzle's page shows your fastest and your last time.
+• New widget, The tavern: your main creature in your room and the game you played last, with its cover and time.
+• Tap the note to start a session with that game. While a session runs, its clock ticks on the widget.
+• Break reminders follow the language chosen in the app.
