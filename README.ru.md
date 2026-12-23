@@ -3,7 +3,7 @@
 <h1 align="center">Questling</h1>
 
 <p align="center">Дневник всего, во что вы играете – видеоигры, настолки, что угодно, – и питомцы, которые от этого растут.<br>
-<a href="https://bigdevwhale.github.io/stillcraft/apps/questling/">Сайт</a> · <a href="https://github.com/bigdevwhale/questling/releases/latest/download/Questling.apk">Скачать APK</a> · <a href="README.md">English</a></p>
+<a href="https://bigdevwhale.github.io/stillcraft/apps/questling/">Сайт</a> · <a href="https://play.google.com/store/apps/details?id=app.questling">Google Play</a> · <a href="https://github.com/bigdevwhale/questling/releases/latest/download/Questling.apk">Скачать APK</a> · <a href="README.md">English</a></p>
 
 Вы держите небольшой трактир на перекрёстке миров – «Последнее сохранение». У очага живут питомцы: одни пришли из игровых миров – слайм, мимик, гоблин-торговец, живой двадцатигранник, – другие обычные звери с геймпадом в лапах. Каждая сессия их кормит, а ночью съеденное превращается в рост. От того, как вы играете, зависит, кто придёт следующим.
 

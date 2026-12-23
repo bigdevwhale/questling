@@ -3,7 +3,7 @@
 <h1 align="center">Questling</h1>
 
 <p align="center">A diary of everything you play – video games, board games, anything – with creatures that grow on it.<br>
-<a href="https://bigdevwhale.github.io/stillcraft/apps/questling/">Website</a> · <a href="https://github.com/bigdevwhale/questling/releases/latest/download/Questling.apk">Download APK</a> · <a href="README.ru.md">Русский</a></p>
+<a href="https://bigdevwhale.github.io/stillcraft/apps/questling/">Website</a> · <a href="https://play.google.com/store/apps/details?id=app.questling">Google Play</a> · <a href="https://github.com/bigdevwhale/questling/releases/latest/download/Questling.apk">Download APK</a> · <a href="README.ru.md">Русский</a></p>
 
 You keep a small tavern at the crossroads of worlds, «The Last Save». Creatures live by its hearth: some came out of game worlds – a slime, a mimic, a goblin merchant, a living d20 – others are ordinary animals with a gamepad in their paws. Every session you play feeds them, and at night what they ate turns into growth. The way you play decides who comes next.
 
